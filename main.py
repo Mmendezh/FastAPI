@@ -1,8 +1,16 @@
 from typing import Union
 from fastapi import FastAPI
+from pydantic import BaseModel
+
 #para ejecutar el archivo uvicorn main:app --reload
 #Creacion de una app FastAPI
+
 app = FastAPI()
+
+class Item(BaseModel):
+    name: str
+    price: float
+    is_offer: Union[bool, None] = None
 
 @app.get('/')
 def read_root():
@@ -18,4 +26,4 @@ def read_item(item_id: int, q: Union[str, None] = None):
 
 @app.get('/calculadora')
 def calcular(operando1: float, operando2: float):
-    return{'suma': operando1 + operando2}
+    return{'suma': operando1 + operando2} 
